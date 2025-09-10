@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>타이머 게임 웹앱</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      user-select: none;
+    }
+    .game-container {
+      text-align: center;
+    }
+    .number {
+      font-size: 80px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: #3b82f6;
+      color: #fff;
+      cursor: pointer;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .result {
+      font-size: 24px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <div id="number" class="number">0</div>
+    <button id="startBtn" class="btn">게임 시작</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const numberEl = document.getElementById('number');
+    const startBtn = document.getElementById('startBtn');
+    const resultEl = document.getElementById('result');
+
+    let timer;
+    let current = 0;
+    let running = false;
+    const target = 20;
+
+    function startGame(){
+      resultEl.textContent = '';
+      current = 0;
+      numberEl.textContent = current;
+      running = true;
+      startBtn.textContent = '멈추기';
+      timer = setInterval(()=>{
+        current++;
+        if(current > 99) current = 0; // 숫자 순환
+        numberEl.textContent = current;
+      }, 70); // 중간 속도로 숫자 증가 (0.07초)
+    }
+
+    function stopGame(){
+      clearInterval(timer);
+      running = false;
+      startBtn.textContent = '게임 시작';
+      if(current === target){
+        resultEl.textContent = `🎉 성공! ${current}에서 멈췄습니다.`;
+        resultEl.style.color = '#4ade80';
+      } else {
+        resultEl.textContent = `실패 😢 ${current}에서 멈췄습니다. 목표는 ${target}`;
+        resultEl.style.color = '#f87171';
+      }
+    }
+
+    startBtn.addEventListener('click', ()=>{
+      if(!running){
+        startGame();
+      } else {
+        stopGame();
+      }
+    });
+  </script>
+</body>
+</html>
